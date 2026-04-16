@@ -228,7 +228,7 @@ def update_dashboard(start_date, end_date, bases, dias, horas):
     if dff.empty:
         empty_msg = "Sin datos para los filtros seleccionados"
         fig_map = px.scatter_mapbox(lat=[40.75], lon=[-73.98], zoom=10, height=580)
-        fig_map.update_layout(mapbox_style="open-street-map", title=empty_msg, margin={"l": 0, "r": 0, "t": 40, "b": 0}, **plot_layout)
+        fig_map.update_layout(mapbox_style="carto-positron", title=empty_msg, margin={"l": 0, "r": 0, "t": 40, "b": 0}, **plot_layout)
         fig_day = px.bar(x=DAY_ORDER, y=[0] * 7, labels={"x": "Dia", "y": "Viajes"}, title=empty_msg)
         fig_day.update_layout(height=300, **plot_layout)
         fig_hour = px.area(x=list(range(24)), y=[0] * 24, labels={"x": "Hora", "y": "Viajes"}, title=empty_msg)
@@ -245,20 +245,20 @@ def update_dashboard(start_date, end_date, bases, dias, horas):
         lat="Lat",
         lon="Lon",
         z="Viajes",
-        radius=8,
         zoom=10,
         center={"lat": 40.75, "lon": -73.98},
         height=580,
         title="Mapa de calor de viajes",
         color_continuous_scale=[
             [0, "rgba(47,111,214,0)"],
-            [0.25, "rgba(47,111,214,0.15)"],
-            [0.5, "rgba(47,111,214,0.3)"],
-            [0.75, "rgba(30,80,180,0.5)"],
-            [1, "rgba(15,50,130,0.7)"],
+            [0.15, "rgba(47,111,214,0.5)"],
+            [0.35, "rgba(47,111,214,0.7)"],
+            [0.6, "rgba(30,80,180,0.85)"],
+            [1, "rgba(15,50,130,1)"],
         ],
+        radius=14,
     )
-    fig_map.update_layout(mapbox_style="open-street-map", margin={"l": 0, "r": 0, "t": 40, "b": 0}, **plot_layout)
+    fig_map.update_layout(mapbox_style="carto-positron", margin={"l": 0, "r": 0, "t": 40, "b": 0}, **plot_layout)
 
     day_counts = (
         dff.groupby("Dia")
