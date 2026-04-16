@@ -235,10 +235,16 @@ def update_dashboard(start_date, end_date, bases, dias, horas):
         fig_hour.update_layout(height=300, **plot_layout)
         return fig_map, fig_day, fig_hour, "0", "N/A", "N/A"
 
+    map_df = dff[["Lat", "Lon"]].copy()
+    map_df["Lat"] = map_df["Lat"].round(3)
+    map_df["Lon"] = map_df["Lon"].round(3)
+    map_df = map_df.groupby(["Lat", "Lon"]).size().reset_index(name="Viajes")
+
     fig_map = px.density_mapbox(
-        dff,
+        map_df,
         lat="Lat",
         lon="Lon",
+        z="Viajes",
         radius=8,
         zoom=10,
         center={"lat": 40.75, "lon": -73.98},
